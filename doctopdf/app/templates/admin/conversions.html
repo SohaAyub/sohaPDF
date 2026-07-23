@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}All Conversions – DocToPDF Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-list-check text-primary me-2"></i>All Conversions
+  </h2>
+  <a href="{{ url_for('admin.stats') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Dashboard
+  </a>
+</div>
+
+<!-- Filters -->
+<form method="get" action="{{ url_for('admin.conversions') }}" class="row g-2 mb-4">
+  <div class="col-auto">
+    <select name="status" class="form-select">
+      <option value="">All statuses</option>
+      <option value="success"  {% if status_filter == 'success'  %}selected{% endif %}>Success</option>
+      <option value="failed"   {% if status_filter == 'failed'   %}selected{% endif %}>Failed</option>
+      <option value="pending"  {% if status_filter == 'pending'  %}selected{% endif %}>Pending</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <input type="date" name="date" class="form-control" value="{{ date_filter }}" />
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-primary">Filter</button>
+    <a href="{{ url_for('admin.conversions') }}" class="btn btn-outline-secondary ms-1">Reset</a>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle table-sm">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Original File</th>
+        <th>Size</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th>Completed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in conversions %}
+      <tr>
+        <td class="text-muted">{{ c.id }}</td>
+        <td>
+          <small>{{ c.user.email }}</small>
+        </td>
+        <td>{{ c.original_filename }}</td>
+        <td class="text-muted small">{{ (c.file_size_bytes / 1024)|round(1) }} KB</td>
+        <td>
+          {% if c.status == 'success' %}
+            <span class="badge bg-success">Success</span>
+          {% elif c.status == 'failed' %}
+            <span class="badge bg-danger" title="{{ c.error_message }}">Failed</span>
+          {% else %}
+            <span class="badge bg-secondary">Pending</span>
+          {% endif %}
+        </td>
+        <td class="text-muted small">{{ c.created_at.strftime('%b %d %H:%M') }}</td>
+        <td class="text-muted small">
+          {% if c.completed_at %}{{ c.completed_at.strftime('%b %d %H:%M') }}{% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+{% if pagination.pages > 1 %}
+<nav>
+  <ul class="pagination justify-content-center">
+    <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('admin.conversions', page=pagination.prev_num, status=status_filter, date=date_filter) }}">&laquo;</a>
+    </li>
+    {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+      {% if p %}
+        <li class="page-item {% if p == pagination.page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('admin.conversions', page=p, status=status_filter, date=date_filter) }}">{{ p }}</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('admin.conversions', page=pagination.next_num, status=status_filter, date=date_filter) }}">&raquo;</a>
+    </li>
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

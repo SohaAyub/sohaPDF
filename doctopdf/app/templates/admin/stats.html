@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard – DocToPDF{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard
+  </h2>
+  <span class="badge bg-danger fs-6">Admin</span>
+</div>
+
+<!-- Stat cards -->
+<div class="row g-4 mb-5">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 shadow-sm text-center p-4">
+      <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
+      <h3 class="fw-bold mb-0">{{ stats.total_users }}</h3>
+      <p class="text-muted mb-0">Total Users</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 shadow-sm text-center p-4">
+      <i class="bi bi-file-earmark-pdf-fill text-success fs-1 mb-2"></i>
+      <h3 class="fw-bold mb-0">{{ stats.total_conversions }}</h3>
+      <p class="text-muted mb-0">Total Conversions</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 shadow-sm text-center p-4">
+      <i class="bi bi-calendar-check text-info fs-1 mb-2"></i>
+      <h3 class="fw-bold mb-0">{{ stats.conversions_today }}</h3>
+      <p class="text-muted mb-0">Conversions Today</p>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 shadow-sm text-center p-4">
+      <i class="bi bi-exclamation-triangle-fill text-danger fs-1 mb-2"></i>
+      <h3 class="fw-bold mb-0">{{ stats.failed_count }}</h3>
+      <p class="text-muted mb-0">Failed Conversions</p>
+    </div>
+  </div>
+</div>
+
+<!-- Quick links -->
+<div class="row g-3">
+  <div class="col-md-6">
+    <a href="{{ url_for('admin.users') }}" class="card border-0 shadow-sm text-decoration-none h-100 p-4 d-flex flex-row align-items-center gap-3">
+      <i class="bi bi-people text-primary fs-2"></i>
+      <div>
+        <h5 class="mb-0 fw-semibold">Manage Users</h5>
+        <small class="text-muted">Activate or deactivate accounts</small>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-6">
+    <a href="{{ url_for('admin.conversions') }}" class="card border-0 shadow-sm text-decoration-none h-100 p-4 d-flex flex-row align-items-center gap-3">
+      <i class="bi bi-list-check text-success fs-2"></i>
+      <div>
+        <h5 class="mb-0 fw-semibold">All Conversions</h5>
+        <small class="text-muted">Browse and filter every conversion log</small>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}
